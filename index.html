@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elder Companion</title>
+  <style>
+    body { font-family: sans-serif; background-color: #FFF8E7; margin: 0; padding: 20px; padding-bottom: 90px; }
+    .hidden { display: none !important; }
+    .card { background: white; padding: 20px; border-radius: 15px; margin-bottom: 20px; border: 1px solid #E5E7E9; box-shadow: 0 4px 6px rgba(0,0,0,0.05); }
+    .btn { display: block; text-align: center; padding: 20px; border-radius: 15px; text-decoration: none; font-size: 22px; font-weight: bold; margin-bottom: 15px; color: white; border: none; width: 100%; box-sizing: border-box; cursor: pointer; }
+    .btn-scam { background: #000000; color: #F1C40F; border: 3px solid #F1C40F; padding: 25px; font-size: 24px; }
+    .btn-sos { background: #E74C3C; padding: 25px; }
+    .btn-bank { background: #27AE60; }
+    .btn-blue { background: #3498DB; }
+    .btn-wa { background: #25D366; }
+    .nav { position: fixed; bottom: 0; left: 0; right: 0; background: white; display: flex; border-top: 1px solid #E5E7E9; padding: 15px 0 25px 0; }
+    .nav-item { flex: 1; text-align: center; font-size: 16px; font-weight: bold; color: #7F8C8D; cursor: pointer; }
+    .nav-item.active { color: #2C3E50; font-size: 18px; }
+    h1 { color: #2C3E50; font-size: 30px; margin-top: 20px; }
+    h3 { color: #2C3E50; font-size: 22px; margin: 0 0 5px 0; }
+    p { color: #34495E; font-size: 18px; margin: 0; }
+    .row { display: flex; gap: 10px; margin-top: 15px; }
+    .row .btn { flex: 1; padding: 15px; font-size: 18px; margin-bottom: 0; }
+  </style>
+</head>
+<body>
+
+   <div id="login-screen" style="text-align: center; margin-top: 80px;">
+     <h1 style="font-size: 36px;">Elder Companion</h1>
+     <p style="font-size: 22px; color: #7F8C8D; margin-bottom: 40px;">Your Daily Helper</p>
+     <button class="btn btn-blue" onclick="startApp()">Tap Here to Start</button>
+   </div>
+
+   <div id="main-app" class="hidden">
+       
+       <div id="home-tab">
+         <h1>Good Morning!</h1>
+         <button class="btn btn-scam" onclick="alert('🛑 FAKE POLICE SCAM 🛑\n\nThe Police or CBI will NEVER arrest you over a phone or WhatsApp call.\n\nHANG UP IMMEDIATELY.')">⚠️ Suspicious Call?</button>
+         <a href="tel:108" class="btn btn-sos">🚑 Call Ambulance (108)</a>
+         <div class="card">
+           <h3 style="margin-bottom: 15px;">🏦 Banking & Services</h3>
+           <a href="tel:18001037188" class="btn btn-bank">📞 Doorstep Banking</a>
+         </div>
+       </div>
+
+       <div id="vault-tab" class="hidden">
+         <h1>🗄️ Memory Vault</h1>
+         <p style="font-style: italic; margin-bottom: 20px;">Where are my important things?</p>
+         <div class="card">
+           <h3>SBI Bank Password</h3>
+           <p>Red diary in the bedside drawer</p>
+         </div>
+         <div class="card">
+           <h3>Property Documents</h3>
+           <p>Top shelf of the green almirah</p>
+         </div>
+         <button class="btn btn-blue" onclick="alert('Voice Record: Speak now to save a new memory.')">🎙️ Tap to Record</button>
+       </div>
+
+       <div id="family-tab" class="hidden">
+         <h1>👨‍👩‍👧 My Family</h1>
+         <div class="card">
+           <h3>Arjun (Son)</h3>
+           <div class="row">
+             <a href="tel:9876543210" class="btn btn-bank">📞 Call</a>
+             <a href="whatsapp://send?phone=919876543210&text=Hello, just thinking of you!" class="btn btn-wa">💬 WhatsApp</a>
+           </div>
+         </div>
+         <div class="card">
+           <h3>Priya (Daughter)</h3>
+           <div class="row">
+             <a href="tel:9123456789" class="btn btn-bank">📞 Call</a>
+             <a href="whatsapp://send?phone=919123456789&text=Hello, just thinking of you!" class="btn btn-wa">💬 WhatsApp</a>
+           </div>
+         </div>
+       </div>
+
+       <div class="nav">
+         <div class="nav-item active" id="nav-home" onclick="switchTab('home')">🏠 Home</div>
+         <div class="nav-item" id="nav-vault" onclick="switchTab('vault')">🗄️ Vault</div>
+         <div class="nav-item" id="nav-family" onclick="switchTab('family')">👥 Family</div>
+       </div>
+   </div>
+
+   <script>
+     function startApp() {
+       document.getElementById('login-screen').classList.add('hidden');
+       document.getElementById('main-app').classList.remove('hidden');
+     }
+     function switchTab(tab) {
+       document.getElementById('home-tab').classList.add('hidden');
+       document.getElementById('vault-tab').classList.add('hidden');
+       document.getElementById('family-tab').classList.add('hidden');
+       
+       document.getElementById('nav-home').classList.remove('active');
+       document.getElementById('nav-vault').classList.remove('active');
+       document.getElementById('nav-family').classList.remove('active');
+
+       document.getElementById(tab + '-tab').classList.remove('hidden');
+       document.getElementById('nav-' + tab).classList.add('active');
+     }
+   </script>
+</body>
+</html>
